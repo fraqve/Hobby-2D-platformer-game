@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://drvqp8u44aefx"]
+
+[ext_resource type="Texture2D" uid="uid://dirdp50bh2fwx" path="res://Assets/brackeys_platformer_assets/sprites/slime_green.png" id="1_swwnm"]
+[ext_resource type="PackedScene" uid="uid://dn2gx1y2ed71" path="res://Scenes/killzone.tscn" id="2_aiwxb"]
+[ext_resource type="PackedScene" uid="uid://b5lrpviar2gnr" path="res://Scenes/ennemy_killzone.tscn" id="2_paq7w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_paq7w"]
+atlas = ExtResource("1_swwnm")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4si1"]
+atlas = ExtResource("1_swwnm")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gljc"]
+atlas = ExtResource("1_swwnm")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vblni"]
+atlas = ExtResource("1_swwnm")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e388w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_paq7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4si1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gljc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vblni")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f4si1"]
+size = Vector2(10, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4o34"]
+size = Vector2(14, 8)
+
+[node name="Slime" type="AnimatedSprite2D" unique_id=825991868]
+z_index = 4
+sprite_frames = SubResource("SpriteFrames_e388w")
+autoplay = "default"
+
+[node name="Ennemy-killzone" parent="." unique_id=562020411 instance=ExtResource("2_paq7w")]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ennemy-killzone" unique_id=984700635]
+shape = SubResource("RectangleShape2D_f4si1")
+debug_color = Color(0.8509804, 0.05882353, 0, 0.41960785)
+
+[node name="Killzone" parent="." unique_id=1431056737 instance=ExtResource("2_aiwxb")]
+position = Vector2(-2, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=894758603]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_r4o34")
