@@ -99,6 +99,7 @@ animations = [{
 radius = 5.0
 
 [node name="Coin" type="Area2D" unique_id=1313676987]
+z_index = 2
 collision_mask = 2
 script = ExtResource("1_jgi06")
 

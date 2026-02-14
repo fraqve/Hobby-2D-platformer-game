@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dirdp50bh2fwx" path="res://Assets/brackeys_platformer_assets/sprites/slime_green.png" id="1_swwnm"]
 [ext_resource type="PackedScene" uid="uid://dn2gx1y2ed71" path="res://Scenes/killzone.tscn" id="2_aiwxb"]
+[ext_resource type="Script" uid="uid://btk1mjd7yn3in" path="res://Scripts/slime.gd" id="2_f4si1"]
 [ext_resource type="PackedScene" uid="uid://b5lrpviar2gnr" path="res://Scenes/ennemy_killzone.tscn" id="2_paq7w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_paq7w"]
@@ -37,7 +38,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
-"speed": 6.5
+"speed": 7.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f4si1"]
@@ -50,6 +51,8 @@ size = Vector2(14, 8)
 z_index = 4
 sprite_frames = SubResource("SpriteFrames_e388w")
 autoplay = "default"
+script = ExtResource("2_f4si1")
+SPEED = 45
 
 [node name="Ennemy-killzone" parent="." unique_id=562020411 instance=ExtResource("2_paq7w")]
 collision_mask = 2
@@ -64,3 +67,15 @@ position = Vector2(-2, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=894758603]
 position = Vector2(2, 3)
 shape = SubResource("RectangleShape2D_r4o34")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1705415656]
+position = Vector2(1, 5)
+target_position = Vector2(8, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1432720595]
+position = Vector2(1, 5)
+target_position = Vector2(-10, 0)
+
+[node name="RayCastDown" type="RayCast2D" parent="." unique_id=31010076]
+position = Vector2(7, 10)
+target_position = Vector2(0, 5)

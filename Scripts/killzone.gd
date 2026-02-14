@@ -18,8 +18,12 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		timer.start()
+		# slow mo for bettr death
+		Engine.time_scale =  0.5
 		body.die()
 
 
 func _on_timer_timeout() -> void:
+	# need to set back time to normal
+	Engine.time_scale = 1.0
 	get_tree().reload_current_scene()

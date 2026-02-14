@@ -9,6 +9,7 @@ diffuse_texture = ExtResource("1_1rc8e")
 size = Vector2(30, 7)
 
 [node name="Platform" type="AnimatableBody2D" unique_id=115879861]
+z_index = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2099337785]
 texture = SubResource("CanvasTexture_n5262")
