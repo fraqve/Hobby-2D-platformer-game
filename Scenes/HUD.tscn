@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b2a42wjlafayo"]
+
+[ext_resource type="Texture2D" uid="uid://cm8a4li2fqiqn" path="res://Assets/brackeys_platformer_assets/sprites/coin.png" id="1_jo1ms"]
+[ext_resource type="Script" uid="uid://dyljbh62c4dfj" path="res://Scripts/hud.gd" id="1_psnte"]
+[ext_resource type="FontFile" uid="uid://c3ieovabos4i5" path="res://Assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="2_psnte"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3jbq"]
+atlas = ExtResource("1_jo1ms")
+region = Rect2(0, 0, 16, 16)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=856547385]
+script = ExtResource("1_psnte")
+
+[node name="Control" type="Control" parent="." unique_id=344900476]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=316844121]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.23900001
+anchor_bottom = 0.13000001
+offset_right = -159.328
+offset_bottom = -0.2400055
+
+[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer" unique_id=1255719147]
+layout_mode = 2
+texture = SubResource("AtlasTexture_s3jbq")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer" unique_id=1617083855]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_psnte")
+theme_override_font_sizes/font_size = 40
+text = "0"

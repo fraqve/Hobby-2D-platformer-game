@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://0nkg5xj1wxqm" path="res://Scripts/ennemy_killzone.gd" id="1_igqbj"]
 
 [node name="Ennemy-killzone" type="Area2D" unique_id=562020411]
+collision_mask = 3
 script = ExtResource("1_igqbj")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
